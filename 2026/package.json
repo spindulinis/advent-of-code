@@ -1,0 +1,28 @@
+{
+  "name": "advent-of-code",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Advent of code solutions",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && node dist/src/index.js",
+    "prepare": "npm run build",
+    "test": "jest"
+  },
+  "engines": {
+    "npm": ">=11.0.0",
+    "node": ">=26.0.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "jest": "^30.5.2",
+    "ts-jest": "^29.4.15",
+    "typescript": "^6.0.0"
+  },
+  "files": [
+    "dist"
+  ]
+}
