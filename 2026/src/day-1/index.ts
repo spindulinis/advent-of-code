@@ -22,8 +22,7 @@ export class Day1 {
       const result = this.calculateFinalValues(ids);
 
       console.log("------------------------------------------");
-      console.log(`Three most common IDs are:`);
-      console.log(result);
+      console.log(`Result: ${result}`);
       console.log("------------------------------------------");
     } catch (error) {
       console.error("Error reading the file:");
@@ -32,12 +31,16 @@ export class Day1 {
   }
 
   public calculateFinalValues(ids: string[]) {
-    console.log(ids);
     const uniqueIds = [...new Set(ids)];
     const idCounts = uniqueIds
-    .map(id => ({ id, count: ids.filter(idInList => idInList === id).length }))
-    .sort((a,b) => b.count - a.count);
-    console.log(idCounts);
-    return idCounts.slice(0, 3);
+      .map(id => ({ id, count: ids.filter(idInList => idInList === id).length }))
+      .sort((a, b) => b.count - a.count);
+    const finalThree = idCounts.slice(0, 3);
+
+    return this.multiply(finalThree);
+  }
+
+  private multiply(idCounts: { id: string; count: number }[]) {
+    return idCounts.reduce((acc, item) => acc * Number(item.id), 1);
   }
 }
