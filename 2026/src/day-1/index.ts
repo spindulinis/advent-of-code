@@ -6,7 +6,7 @@ export class Day1 {
   constructor() {
   }
 
-  public run(filePath = 'src/day-1/input-test'): void {
+  public run(filePath = 'src/day-1/input'): void {
     console.log("------------------------------------------");
     console.log("Hello from Day 1!");
     console.log("------------------------------------------");
