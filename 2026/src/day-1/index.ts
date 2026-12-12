@@ -1,11 +1,8 @@
 import * as fs from 'fs';
 import * as path from 'path';
+import { IdCount } from './id-count.interface';
 
 export class Day1 {
-
-  constructor() {
-  }
-
   public run(filePath = 'src/day-1/input'): void {
     console.log("------------------------------------------");
     console.log("Hello from Day 1!");
@@ -19,10 +16,12 @@ export class Day1 {
         .map(line => line.trim())
         .filter(line => line.length > 0);
 
-      const result = this.calculateFinalValues(ids);
+      const topThreeResult = this.calculateFinalValues(ids);
+      const bottomThreeResult = this.calculateFinalValues(ids, "asc");
 
       console.log("------------------------------------------");
-      console.log(`Result: ${result}`);
+      console.log(`Top three Result (Part 1): ${topThreeResult}`);
+      console.log(`Bottom three Result (Part 2): ${bottomThreeResult}`);
       console.log("------------------------------------------");
     } catch (error) {
       console.error("Error reading the file:");
@@ -30,17 +29,22 @@ export class Day1 {
     }
   }
 
-  public calculateFinalValues(ids: string[]) {
+  public calculateFinalValues(ids: string[], sort: "desc" | "asc" = "desc") {
     const uniqueIds = [...new Set(ids)];
-    const idCounts = uniqueIds
-      .map(id => ({ id, count: ids.filter(idInList => idInList === id).length }))
-      .sort((a, b) => b.count - a.count);
-    const finalThree = idCounts.slice(0, 3);
+    const topThreeIds = this.countIdsInList(uniqueIds, ids)
+      .sort((a, b) => sort == "desc" ? b.count - a.count : a.count - b.count)
+      .slice(0, 3);
 
-    return this.multiply(finalThree);
+    return topThreeIds.reduce((acc, item) => acc * Number(item.id), 1)
   }
 
-  private multiply(idCounts: { id: string; count: number }[]) {
-    return idCounts.reduce((acc, item) => acc * Number(item.id), 1);
+  private countIdsInList(uniqueIds: string[], allIds: string[]): IdCount[] {
+    return uniqueIds
+      .map(uniqueId => {
+        return {
+          id: uniqueId,
+          count: allIds.filter(idInList => idInList === uniqueId).length
+        };
+      });
   }
 }
