@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 export class Day2 {
-    public run(filePath = 'src/day-2/input-test'): void {
+    public run(filePath = 'src/day-2/input'): void {
         console.log("------------------------------------------");
         console.log("Hello from Day 2!");
         console.log("------------------------------------------");
@@ -14,7 +14,7 @@ export class Day2 {
                 .map(char => char.trim())
                 .filter(char => char.length > 0);
 
-            const topThreeResult = this.calculateFinalValues(waypoints, 'obbvb');
+            const topThreeResult = this.calculateFinalValues(waypoints, 'roygbv');
 
             console.log("------------------------------------------");
             console.log(`Result (Part 1): ${topThreeResult}`);
