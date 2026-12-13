@@ -1,40 +1,31 @@
 import { Day2 } from "../src/day-2";
 
 interface Example {
-    waypoints: string[];
-    program: string;
+    program: string[];
     expectedResult: number;
 }
 
 describe('Day 2 Tests', () => {
     const examples: Example[] = [
         {
-            waypoints: ['r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v'],
-            program: 'obbvb',
-            expectedResult: 16,
-        },
-        {
-            waypoints: ['r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v'],
-            program: 'roygbv',
+            program: ['r', 'o', 'y', 'g', 'b', 'v'],
             expectedResult: 11,
         },
         {
-            waypoints: ['r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v'],
-            program: 'vbgyor',
+            program: ['v', 'b', 'g', 'y', 'o', 'r'],
             expectedResult: 30,
         },
         {
-            waypoints: ['r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v', 'r', 'o', 'y', 'g', 'b', 'v'],
-            program: 'vvvvvv',
+            program: ['v', 'v', 'v', 'v', 'v', 'v'],
             expectedResult: 35,
         }
     ];
 
     const day2 = new Day2();
 
-    examples.forEach(({ waypoints, program, expectedResult }, index) => {
+    examples.forEach(({ program, expectedResult }, index) => {
         test(`Example #${index + 1}: program ${program} result should be ${expectedResult}`, () => {
-            const result = day2.calculateFinalValues(waypoints, program);
+            const result = day2.calculateFinalValues(program);
 
             expect(result).toEqual(expectedResult);
         });

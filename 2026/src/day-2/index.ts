@@ -10,11 +10,11 @@ export class Day2 {
             const absolutePath = path.resolve(filePath);
             const fileContent = fs.readFileSync(absolutePath, 'utf-8');
 
-            const waypoints = [...fileContent]
+            const program = [...fileContent]
                 .map(char => char.trim())
                 .filter(char => char.length > 0);
 
-            const topThreeResult = this.calculateFinalValues(waypoints, 'roygbv');
+            const topThreeResult = this.calculateFinalValues(program);
 
             console.log("------------------------------------------");
             console.log(`Result (Part 1): ${topThreeResult}`);
@@ -25,19 +25,21 @@ export class Day2 {
         }
     }
 
-    public calculateFinalValues(waypoints: string[], program: string) {
-        const programWaypoints = [...program];
-
+    public calculateFinalValues(program: string[], waypoints = 'roygbv') {
+        let atPoint = waypoints.at(0) ?? 'r';
         let distance = 0;
-        for (const programWaypoint of programWaypoints) {
-            for (let i = distance + 1; i <= waypoints.length; i++) {
-                distance += 1;
-                if (programWaypoint === waypoints[i]) {
-                    break;
-                }
-            }
+        for (const programPoint of program) {
+            distance += this.calculateDistance(atPoint, programPoint, waypoints);
+            atPoint = programPoint;
         }
 
         return distance;
+    }
+
+    private calculateDistance(from: string, to: string, waypoints: string) {
+        const distanceFrom = waypoints.indexOf(from);
+        const distanceTo = waypoints.indexOf(to);
+
+        return ((distanceTo - distanceFrom + waypoints.length - 1) % waypoints.length) + 1;
     }
 }
