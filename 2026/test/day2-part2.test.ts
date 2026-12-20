@@ -37,7 +37,7 @@ describe('Day 2 Part 2 Tests', () => {
 
     examples.forEach(({ program, expectedResult }, index) => {
         test(`Example #${index + 1}: program ${program} result should be ${expectedResult}`, () => {
-            const result = day2.calculateFinalValues(program);
+            const result = day2.calculateFinalValues(program, 'roygbv', true);
 
             expect(result).toEqual(expectedResult);
         });
