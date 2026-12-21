@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 export class Day3 {
-    public run(filePath = 'src/day-3/input'): void {
+    public run(filePath = 'src/day-3/input-test'): void {
         console.log("------------------------------------------");
         console.log("Hello from Day 3!");
         console.log("------------------------------------------");
@@ -37,10 +37,26 @@ export class Day3 {
 
         const gridWidth = firstRow?.length ?? 0;
 
+        let cornerATree = null;
+        let cornerBTree = null;
         for (let i = 0; i < gridWidth; i++) {
-            console.log(firstRow[i])
             if (firstRow[i] === '#') {
-                console.log('It is a tree!!')
+                if (cornerATree === null) {
+                    cornerATree = i;
+                    console.log('cornerATree: ' + cornerATree);
+                } else {
+                    cornerBTree = i;
+                    console.log('cornerBTree: ' + cornerBTree);
+                    console.log('cornerBTree - cornerATree: ' + (cornerBTree - cornerATree));
+                    console.log('Let us check do we have square!!!');
+                    const cornerCTreeValue = grid[(cornerBTree - cornerATree)]?.[i];
+                    const cornerDTreeValue = grid[(cornerBTree)]?.[i];
+                    console.log('grid[cornerBTree - cornerATree][i]: ' + cornerCTreeValue);
+                    if (cornerCTreeValue === '#' && cornerDTreeValue === '#') {
+                        console.log('We have sqare!');
+                    }
+                }
+                console.log('It is a tree!!');
             }
         }
 
