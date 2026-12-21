@@ -37,26 +37,38 @@ export class Day3 {
 
         const gridWidth = firstRow?.length ?? 0;
 
-        let cornerATree = null;
-        let cornerBTree = null;
-        for (let i = 0; i < gridWidth; i++) {
-            if (firstRow[i] === '#') {
-                if (cornerATree === null) {
-                    cornerATree = i;
-                    console.log('cornerATree: ' + cornerATree);
-                } else {
-                    cornerBTree = i;
-                    console.log('cornerBTree: ' + cornerBTree);
-                    console.log('cornerBTree - cornerATree: ' + (cornerBTree - cornerATree));
-                    console.log('Let us check do we have square!!!');
-                    const cornerCTreeValue = grid[(cornerBTree - cornerATree)]?.[i];
-                    const cornerDTreeValue = grid[(cornerBTree)]?.[i];
-                    console.log('grid[cornerBTree - cornerATree][i]: ' + cornerCTreeValue);
-                    if (cornerCTreeValue === '#' && cornerDTreeValue === '#') {
-                        console.log('We have sqare!');
+        for (let l = 0; l < grid.length; l++) {
+            const row = grid[l];
+            if (!row) continue;
+
+            const treeLocations = [];
+            for (let i = 0; i < gridWidth; i++) {
+                if (row[i] === '#') {
+                    treeLocations.push(i);
+                }
+                const isRowEnd = i + 1 === gridWidth;
+                if (isRowEnd && treeLocations.length > 0) {
+                    for (let y = 0; y < treeLocations.length; y++) {
+                        const cornerA = treeLocations[y];
+                        if (cornerA === undefined) {
+                            throw new Error('No cornerA!');
+                        }
+                        for (let k = y + 1; k < treeLocations.length; k++) {
+                            const cornerB = treeLocations[k];
+                            if (cornerB === undefined) {
+                                throw new Error('No cornerB!');
+                            }
+                            const cornerCDRowNumber = cornerB - cornerA;
+                            const cornerCDRow = grid[l + cornerCDRowNumber];
+                            if (!cornerCDRow) {
+                                continue;
+                            }
+                            if (cornerCDRow[cornerA] === '#' && cornerCDRow[cornerB] === '#') {
+                                console.log('SQUARE!!!')
+                            }
+                        }
                     }
                 }
-                console.log('It is a tree!!');
             }
         }
 
