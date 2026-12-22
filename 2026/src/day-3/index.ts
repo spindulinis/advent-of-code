@@ -2,7 +2,9 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 export class Day3 {
-    public run(filePath = 'src/day-3/input-test'): void {
+    private TREE_CHAR = '#';
+
+    public run(filePath = 'src/day-3/input'): void {
         console.log("------------------------------------------");
         console.log("Hello from Day 3!");
         console.log("------------------------------------------");
@@ -36,35 +38,40 @@ export class Day3 {
         }
 
         const gridWidth = firstRow?.length ?? 0;
+        let squareCount = 0;
 
-        for (let l = 0; l < grid.length; l++) {
-            const row = grid[l];
+        for (let rowIndex = 0; rowIndex < grid.length; rowIndex++) {
+            const row = grid[rowIndex];
             if (!row) continue;
 
             const treeLocations = [];
-            for (let i = 0; i < gridWidth; i++) {
-                if (row[i] === '#') {
-                    treeLocations.push(i);
+            for (let columnIndex = 0; columnIndex < gridWidth; columnIndex++) {
+                if (row[columnIndex] === this.TREE_CHAR) {
+                    treeLocations.push(columnIndex);
                 }
-                const isRowEnd = i + 1 === gridWidth;
+                const isRowEnd = columnIndex + 1 === gridWidth;
                 if (isRowEnd && treeLocations.length > 0) {
-                    for (let y = 0; y < treeLocations.length; y++) {
-                        const cornerA = treeLocations[y];
+                    for (let i = 0; i < treeLocations.length; i++) {
+                        const cornerA = treeLocations[i];
                         if (cornerA === undefined) {
                             throw new Error('No cornerA!');
                         }
-                        for (let k = y + 1; k < treeLocations.length; k++) {
+                        for (let k = i + 1; k < treeLocations.length; k++) {
                             const cornerB = treeLocations[k];
                             if (cornerB === undefined) {
                                 throw new Error('No cornerB!');
                             }
                             const cornerCDRowNumber = cornerB - cornerA;
-                            const cornerCDRow = grid[l + cornerCDRowNumber];
+                            const cornerCDRow = grid[rowIndex + cornerCDRowNumber];
                             if (!cornerCDRow) {
                                 continue;
                             }
-                            if (cornerCDRow[cornerA] === '#' && cornerCDRow[cornerB] === '#') {
-                                console.log('SQUARE!!!')
+
+                            if (
+                                cornerCDRow[cornerA] === this.TREE_CHAR &&
+                                cornerCDRow[cornerB] === this.TREE_CHAR
+                            ) {
+                                squareCount++;
                             }
                         }
                     }
@@ -72,6 +79,6 @@ export class Day3 {
             }
         }
 
-        return 'NOT WORKING';
+        return squareCount;
     }
 }

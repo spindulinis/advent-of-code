@@ -100,3 +100,5 @@ This map contains 30 squares:
 Analyze your map of all the trees in the area. How many squares does the map contain?
 
 To begin, get your puzzle input.
+
+### THE RIGHT ANSWER: 279
